@@ -24,33 +24,21 @@ const CATEGORIES = {
 const slug = n => n.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const PROJECTS = [
-  { name: 'Wildlife Care', cats: ['business'] },
-  { name: 'FBL Clinical Research', cats: ['business', 'ecommerce'] },
-  { name: 'Pink Narwhal', cats: ['business', 'figma'] },
-  { name: 'Ocean Modern', cats: ['business', 'listing'] },
-  { name: 'OA Spatial', cats: ['business'] },
-  { name: 'Titi Ma Shipping', cats: ['business', 'landing'] },
-  { name: 'ISOC', cats: ['business'] },
-  { name: 'WAP Global', cats: ['business'] },
-  { name: 'Hoiberg', cats: ['business', 'service'] },
-  { name: 'Ambient Clinical', cats: ['business'] },
-  { name: 'The North Scout Group', cats: ['business'] },
-  { name: 'Mind to Move', cats: ['business'] },
-  { name: 'Aces Garage Door', cats: ['service'] },
-  { name: 'DX Media Direct', cats: ['service'] },
-  { name: 'California Home Buyers', cats: ['service'] },
-  { name: 'Daisy Co', cats: ['service'] },
-  { name: 'Appool Spa Nantucket', cats: ['service', 'landing'] },
-  { name: 'The Dog Wash Company', cats: ['figma', 'ecommerce'] },
-  { name: 'West Peptides', cats: ['figma', 'ecommerce'] },
-  { name: 'Mason Workforce', cats: ['landing'] },
-  { name: 'Komfortabelt Liv', cats: ['ecommerce'] },
-  { name: 'Clover', cats: ['ecommerce'], image: 'images/clover.jpg', url: 'https://www.clover.com/' },
-  { name: 'Vacation Houses Sonoma', cats: ['hotel'] },
-  { name: 'Hotel State Residency', cats: ['hotel'] },
-  { name: 'Araya Retreat', cats: ['hotel'] },
-  { name: 'Exclusive Prime Realty', cats: ['listing'] }
-].map(p => ({ url: '', description: '', image: 'images/' + slug(p.name) + '.jpg', ...p }));
+  { name: 'Wildlife Care', url: 'https://www.wildlifecareinc.com/', cats: ['business'], image: 'images/Business Website images/Wildlife Care INC Responsive Website Showcase.png' },
+  { name: 'FBL Clinical Research', url: 'https://fblclinregconsultingllc.com/', cats: ['business', 'ecommerce'], image: 'images/Business Website images/FBL ClinWriters Responsive Website Showcase.png' },
+  { name: 'The North Scout Group', url: 'https://thenorthscoutgroup.com/', cats: ['business'], image: 'images/Business Website images/The North Scout Website Showcase.png' },
+  { name: 'Bolieu Immobilier', url: 'https://pink-narwhal-819639.hostingersite.com/', cats: ['figma'], image: 'images/figma website image/Bolieu Immobilier Responsive Showcase.png' },
+  { name: 'Parade Hotel', url: 'https://paradehotel.wpenginepowered.com/menu/', cats: ['hotel'], image: 'images/hotel wesbite images/Parade Hotel Waterfront Event Mockup.png' },
+  { name: 'AP Pool & Spa', url: 'https://appoolspanantucket.com/', cats: ['service', 'landing'], image: 'images/landing page website images/AP Pool & Spa Website Showcase.png' },
+  { name: 'Mason HR & Payroll', url: 'https://www.masonworkforce.com/', cats: ['landing'], image: 'images/landing page website images/Mason HR & Payroll UI Showcase.png' },
+  { name: 'Exclusive Prime Realty', url: 'https://exclusiveprimerealty.com/', cats: ['listing'], image: 'images/listing wesbite images/Exclusive Prime Realty Showcase.png' },
+  { name: 'Ocean Modern', url: 'https://oceanmodern.com/', cats: ['business', 'listing'], image: 'images/listing wesbite images/Ocean Modern Website Showcase.png' },
+  { name: 'Alpha Plumbing', url: 'https://acesgaragedoorofdanville.com/', cats: ['service'], image: 'images/service website images/Alpha Plumbing Website Showcase.png' },
+  { name: 'California Home Buyers', url: 'https://californiahomebuyers.com/', cats: ['service'], image: 'images/service website images/CaliforniaHomeBuyers Website Showcase.png' },
+  { name: 'Great Homecare', url: 'https://xk8.8a2.mytemp.website/', cats: ['service'], image: 'images/service website images/Great Homecare Website Design Mockup.png' },
+  { name: 'Clover Restaurant POS', url: 'https://www.clover.com/', cats: ['ecommerce'], image: 'images/woocommerce and ecommerce wesbite images/Clover Restaurant POS Showcase.png' },
+  { name: 'The Dog Wash Company', url: 'https://thedogwashcompany.co.uk/', cats: ['figma', 'ecommerce'], image: 'images/woocommerce and ecommerce wesbite images/The Dog Wash Company Website Showcase.png' }
+];
 
 /* ---------- OTHER CONTENT ---------- */
 const ICONS = {
@@ -160,37 +148,64 @@ $('#contactSocial').innerHTML = socialHtml;
 
 /* ---------- PORTFOLIO ---------- */
 const PLACEHOLDER = '<div class="ph" aria-hidden="true"><i></i><i></i><i></i></div><small>Screenshot coming soon</small>';
+const INITIAL_PROJECT_COUNT = 8;
+let activeProjectFilter = 'all';
+let showAllProjects = false;
 
 function projectCard(p) {
   const inner = `<img src="${esc(p.image)}" alt="${esc(p.name)} website screenshot" width="1280" height="800" loading="lazy" decoding="async">`;
-  // "View Project" appears only when a real url is set; it opens in a new tab
-  const link = p.url
-    ? `<a class="vlink" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="View Project: ${esc(p.name)} (opens in a new tab)">View Project <svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.arrow}</svg></a>`
-    : '';
-  return `<article class="project glass" data-cats="${p.cats.join(' ')}">
-    <div class="shot"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
-    <div class="shot-img">${inner}</div><span class="badge">${CATEGORIES[p.cats[0]]}</span></div>
-    <div class="pfoot"><div><h3>${esc(p.name)}</h3>${p.description ? `<p>${esc(p.description)}</p>` : ''}
-    <div class="cats">${p.cats.map(c => `<span>${CATEGORIES[c]}</span>`).join('')}</div></div>${link}</div></article>`;
+  const content = `<div class="shot"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="shot-img">${inner}</div></div>
+    <div class="pfoot"><h3>${esc(p.name)}</h3></div>`;
+  const attrs = `class="project glass${p.url ? ' project-clickable' : ''}" data-cats="${p.cats.join(' ')}"`;
+  return p.url
+    ? `<a ${attrs} href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${esc(p.name)} project in a new tab">${content}</a>`
+    : `<article ${attrs}>${content}</article>`;
 }
+
 $('#projectsGrid').innerHTML = PROJECTS.map(projectCard).join('');
 
-// If an image file is missing or the path is wrong, show the placeholder
-// instead of broken-image text, and print the bad path in the browser console (F12).
+// If an image file is missing or the path is wrong, show the placeholder.
 $$('.shot-img img').forEach(img => img.addEventListener('error', () => {
   console.info('No screenshot yet for:', img.getAttribute('src'));
   img.parentElement.innerHTML = PLACEHOLDER;
 }));
 
 const filterBox = $('#filters');
-filterBox.innerHTML = [['all', 'All Projects'], ...Object.entries(CATEGORIES)]
-  .map(([k, v], i) => `<button type="button" data-filter="${k}" aria-pressed="${i === 0}">${v}</button>`).join('');
+filterBox.innerHTML = Object.entries(CATEGORIES)
+  .map(([k, v]) => `<button type="button" data-filter="${k}" aria-pressed="false">${v}</button>`).join('');
+
+const projectsGrid = $('#projectsGrid');
+const viewMoreWrap = document.createElement('div');
+viewMoreWrap.className = 'projects-more-wrap';
+viewMoreWrap.innerHTML = '<button type="button" class="btn btn-ghost" id="viewMoreProjects">View More Projects</button>';
+projectsGrid.insertAdjacentElement('afterend', viewMoreWrap);
+
+function updateProjectsView() {
+  const cards = $$('.project', projectsGrid);
+  const filtered = cards.filter(card =>
+    activeProjectFilter === 'all' || card.dataset.cats.split(' ').includes(activeProjectFilter)
+  );
+  cards.forEach(card => {
+    const matches = activeProjectFilter === 'all' || card.dataset.cats.split(' ').includes(activeProjectFilter);
+    const index = filtered.indexOf(card);
+    card.hidden = !matches || (!showAllProjects && index >= INITIAL_PROJECT_COUNT);
+  });
+  viewMoreWrap.hidden = activeProjectFilter !== 'all' || filtered.length <= INITIAL_PROJECT_COUNT || showAllProjects;
+}
+updateProjectsView();
+
 filterBox.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   $$('button', filterBox).forEach(x => x.setAttribute('aria-pressed', x === b));
-  $$('.project').forEach(c => { c.hidden = b.dataset.filter !== 'all' && !c.dataset.cats.split(' ').includes(b.dataset.filter); });
+  activeProjectFilter = b.dataset.filter;
+  showAllProjects = false;
+  updateProjectsView();
 });
-
+$('#viewMoreProjects').addEventListener('click', () => {
+  showAllProjects = true;
+  updateProjectsView();
+});
 /* ---------- NAV: scroll state, mobile menu, active link ---------- */
 const nav = $('#nav'), menu = $('#menu'), btn = $('#menuBtn'), toTop = $('#toTop');
 const setMenu = open => {
@@ -228,13 +243,12 @@ if ('IntersectionObserver' in window) {
 /* ---------- CONTACT FORM (front-end validation only) ---------- */
 const form = $('#contactForm'), note = $('#formNote');
 // Accessibility: link each field to its error message
-$$('input:not(.hp),textarea', form).forEach(f => f.setAttribute('aria-describedby', 'e-' + f.name));
+$$('input:not(.hp):not([type=hidden]),textarea', form).forEach(f => f.setAttribute('aria-describedby', 'e-' + f.name));
 $$('.err', form).forEach(e => e.setAttribute('aria-live', 'polite'));
 
 const rules = {
   name: v => v.trim().length >= 2 || 'Enter your name (at least 2 characters).',
   email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) || 'Enter a valid email address.',
-  subject: v => v.trim().length >= 3 || 'Enter a subject (at least 3 characters).',
   message: v => v.trim().length >= 10 || 'Enter a message (at least 10 characters).'
 };
 function check(field) {
@@ -249,21 +263,14 @@ $$('input,textarea', form).forEach(f => {
   f.addEventListener('blur', () => check(f));
   f.addEventListener('input', () => f.classList.contains('invalid') && check(f));
 });
-/* ---------- CONTACT FORM SUBMISSION ----------
-   HOW TO RECEIVE REAL MESSAGES (this form does NOT send emails by itself):
-   1. Create a free form on Formspree (formspree.io) or Web3Forms (web3forms.com).
-   2. Copy the endpoint URL they give you, e.g. https://formspree.io/f/xxxxxxx
-   3. Paste it between the quotes below. Web3Forms also needs a hidden
-      access_key field in the form (see its docs).
-   4. Re-upload script.js, then send a test message.
-   While FORM_ENDPOINT is empty, the form only validates and tells the visitor it is not connected. */
-const FORM_ENDPOINT = '';
-
-if (!FORM_ENDPOINT) note.textContent = 'Setup note (owner only): this form is not connected to an email service yet. See FORM_ENDPOINT in script.js.';
+/* ---------- CONTACT FORM SUBMISSION (FormSubmit email delivery) ----------
+   First-time setup: FormSubmit sends a confirmation email to the recipient.
+   Open that email and activate the form once; then submissions are delivered. */
+const FORM_ENDPOINT = 'https://formsubmit.co/ajax/abdullahkhalid1602@gmail.com';
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const fields = $$('input:not(.hp),textarea', form);
+  const fields = $$('input:not(.hp):not([type=hidden]),textarea', form);
   const valid = fields.map(check).every(Boolean);
   note.classList.remove('ok');
   if (!valid) {
@@ -271,19 +278,16 @@ form.addEventListener('submit', async e => {
     fields.find(f => f.classList.contains('invalid')).focus();
     return;
   }
-  if ($('.hp', form).value) return; // honeypot filled: likely a bot
-  if (!FORM_ENDPOINT) {
-    note.textContent = 'Your details look valid, but this form is not connected yet, so nothing was sent. Please email us directly.';
-    return;
-  }
+  if ($('.hp', form).value) return;
   const btn = $('button[type=submit]', form);
-  btn.disabled = true; note.textContent = 'Sending...';
+  btn.disabled = true; note.textContent = 'Sending your message...';
   try {
     const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-    if (!r.ok) throw new Error(r.status);
-    form.reset(); note.classList.add('ok'); note.textContent = 'Thank you! Your message has been sent.';
+    const data = await r.json();
+    if (!r.ok || data.success !== 'true') throw new Error(data.message || 'Submission failed');
+    form.reset(); note.classList.add('ok'); note.textContent = 'Thank you! Your message has been sent successfully.';
   } catch (err) {
-    note.textContent = 'Sorry, the message could not be sent. Please try again or email us directly.';
+    note.textContent = 'Message could not be sent. Please email abdullahkhalid1602@gmail.com directly.';
   }
   btn.disabled = false;
 });
